@@ -1,0 +1,9 @@
+# Recreate with:  conda env create -f environment.yml
+name: glowhaat_provider
+channels:
+  - defaults
+dependencies:
+  - python=3.15
+  - pip
+  - pip:
+      - -r requirements-dev.txt

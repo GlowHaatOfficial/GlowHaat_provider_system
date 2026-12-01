@@ -1,0 +1,43 @@
+# GlowHaat Provider App - Python dependencies
+# conda env: glowhaat_provider (Python 3.15)
+
+# --- Core framework / API ---
+Django
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+django-filter
+drf-spectacular
+
+# --- Database ---
+psycopg2-binary
+dj-database-url
+
+# --- Media / images ---
+pillow
+
+# --- Background jobs & cache ---
+celery
+redis
+django-celery-beat
+
+# --- Realtime (websockets / notifications) ---
+channels
+channels-redis
+
+# --- Config & HTTP clients ---
+python-dotenv
+requests
+httpx
+
+# --- Email ---
+django-anymail
+
+# --- Storage ---
+django-storages
+boto3
+
+# --- Serving ---
+gunicorn
+uvicorn
+whitenoise

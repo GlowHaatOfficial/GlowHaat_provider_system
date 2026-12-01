@@ -1,0 +1,10 @@
+# Dev / tooling for the glowhaat_provider env
+-r requirements.txt
+pytest
+pytest-django
+pytest-cov
+factory-boy
+black
+ruff
+ipython
+django-extensions
