@@ -1,9 +1,11 @@
 """Base settings shared by every environment.
 
-Business rules the product plan requires to stay configurable (commission %,
-OTP limits, late fees, penalty thresholds) are NOT constants here -- they live
-in apps.common.models.PlatformConfig so GlowHaat can change them without a
-deploy. See handover doc 23.2 "Definition of Done".
+The domain apps were cleared on 2026-12-01 while the architecture is settled
+(multi-database handshake with the User App, service boundaries, ownership of
+bookings and payments). See PROJECT_CONTEXT.md.
+
+``LOCAL_APPS`` is intentionally empty. Add each app back as it is rebuilt
+against the current feature spec.
 """
 
 from __future__ import annotations
@@ -51,19 +53,7 @@ THIRD_PARTY_APPS = [
     "django_extensions",
 ]
 
-LOCAL_APPS = [
-    "apps.common",
-    "apps.audit",
-    "apps.accounts",
-    "apps.organizations",
-    "apps.catalog",
-    "apps.professionals",
-    "apps.bookings",
-    "apps.payments",
-    "apps.reliability",
-    "apps.reviews",
-    "apps.notifications",
-]
+LOCAL_APPS: list[str] = []
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -107,12 +97,9 @@ DATABASES = {
     )
 }
 
-AUTH_USER_MODEL = "accounts.User"
-
-AUTHENTICATION_BACKENDS = [
-    "apps.accounts.backends.EmailOrPhoneBackend",
-    "django.contrib.auth.backends.ModelBackend",
-]
+# AUTH_USER_MODEL and AUTHENTICATION_BACKENDS are set when the accounts app
+# returns. A custom user model must be in place before the first migration of
+# a fresh database, so decide it before any other app is added back.
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -152,7 +139,7 @@ REST_FRAMEWORK = {
         "rest_framework.filters.SearchFilter",
         "rest_framework.filters.OrderingFilter",
     ],
-    "DEFAULT_PAGINATION_CLASS": "apps.common.pagination.DefaultPagination",
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 25,
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],

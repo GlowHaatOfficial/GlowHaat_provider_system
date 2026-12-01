@@ -1,9 +1,7 @@
-"""Websocket routes (in-app realtime notifications, 18.1)."""
+"""Websocket routes.
 
-from django.urls import path
+Empty while the domain apps are cleared. Add consumers here as they return,
+e.g. ``path("ws/notifications/", NotificationConsumer.as_asgi())``.
+"""
 
-from apps.notifications.consumers import NotificationConsumer
-
-websocket_urlpatterns = [
-    path("ws/notifications/", NotificationConsumer.as_asgi()),
-]
+websocket_urlpatterns: list = []

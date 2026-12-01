@@ -20,17 +20,9 @@ def healthz(_request):
     return JsonResponse({"status": "ok", "service": "glowhaat-provider-api"})
 
 
-api_v1 = [
-    path("auth/", include("apps.accounts.urls")),
-    path("organizations/", include("apps.organizations.urls")),
-    path("catalog/", include("apps.catalog.urls")),
-    path("professionals/", include("apps.professionals.urls")),
-    path("bookings/", include("apps.bookings.urls")),
-    path("payments/", include("apps.payments.urls")),
-    path("reviews/", include("apps.reviews.urls")),
-    path("notifications/", include("apps.notifications.urls")),
-    path("reliability/", include("apps.reliability.urls")),
-]
+# Register each app's urls here as it is rebuilt, e.g.
+#     path("auth/", include("apps.accounts.urls")),
+api_v1: list = []
 
 urlpatterns = [
     path("healthz", healthz, name="healthz"),

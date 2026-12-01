@@ -1,7 +1,0 @@
-from django.apps import AppConfig
-
-
-class CatalogConfig(AppConfig):
-    name = "apps.catalog"
-    label = "catalog"
-    verbose_name = "Service catalogue, pricing and offers"
